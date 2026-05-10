@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  /* ===== PRIMARY BRAND COLORS (change these to re-theme the entire app) ===== */
+  --color-primary: #4F46E5;
+  --color-primary-dark: #4338CA;
+  --color-primary-light: #6366F1;
+  --color-primary-50: #EEF2FF;
+  --color-primary-100: #E0E7FF;
+  --color-primary-200: #C7D2FE;
+
+  /* ===== SECONDARY / GRADIENT COLORS ===== */
+  --color-secondary: #7C3AED;
+  --color-secondary-dark: #6D28D9;
+  --color-secondary-light: #8B5CF6;
+
+  /* ===== SURFACE / TEXT / BORDER (toggled by dark mode) ===== */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f9fafb;
+  --color-surface-tertiary: #f3f4f6;
+  --color-text: #1f2937;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-border-light: #f3f4f6;
+
+  /* ===== STATUS COLORS (semantic - rarely need to change) ===== */
+  --color-status-applied: #3B82F6;
+  --color-status-applied-light: #DBEAFE;
+  --color-status-applied-dark: #1D4ED8;
+
+  --color-status-screening: #F59E0B;
+  --color-status-screening-light: #FEF3C7;
+  --color-status-screening-dark: #B45309;
+
+  --color-status-interview: #8B5CF6;
+  --color-status-interview-light: #EDE9FE;
+  --color-status-interview-dark: #6D28D9;
+
+  --color-status-offer: #10B981;
+  --color-status-offer-light: #D1FAE5;
+  --color-status-offer-dark: #047857;
+
+  --color-status-rejected: #EF4444;
+  --color-status-rejected-light: #FEE2E2;
+  --color-status-rejected-dark: #B91C1C;
+
+  /* ===== ACCENT COLORS ===== */
+  --color-accent-cyan: #0ea5e9;
+  --color-danger: #EF4444;
+  --color-danger-dark: #DC2626;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-tertiary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-text-muted);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
+  }
+}
+
+/* Simple utilities using theme variables */
+@utility gradient-bg {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary) 100%);
+}
+
+@utility gradient-bg-2 {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+@utility gradient-bg-3 {
+  background: linear-gradient(135deg, var(--color-accent-cyan) 0%, var(--color-primary-light) 100%);
+}
+
+@utility card-shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+@utility card-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@utility badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@utility badge-applied {
+  background: var(--color-status-applied-light);
+  color: var(--color-status-applied-dark);
+}
+
+@utility badge-screening {
+  background: var(--color-status-screening-light);
+  color: var(--color-status-screening-dark);
+}
+
+@utility badge-interview {
+  background: var(--color-status-interview-light);
+  color: var(--color-status-interview-dark);
+}
+
+@utility badge-offer {
+  background: var(--color-status-offer-light);
+  color: var(--color-status-offer-dark);
+}
+
+@utility badge-rejected {
+  background: var(--color-status-rejected-light);
+  color: var(--color-status-rejected-dark);
+}
+
+@utility page-enter {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@utility slide-in {
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/*
+  Component styles in @layer components so that
+  Tailwind utility classes always override them.
+*/
+@layer components {
+  .stat-card {
+    transition: all 0.3s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-link {
+    transition: all 0.2s ease;
+  }
+  .sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .sidebar-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-left: 3px solid white;
+  }
+
+  /* Minimal sidebar overrides */
+  .sidebar-minimal .sidebar-link:hover {
+    background: var(--color-surface-tertiary);
+  }
+  .sidebar-minimal .sidebar-link.active {
+    background: var(--color-primary-50);
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--color-primary) 30%, transparent);
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-secondary-dark));
+    box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--color-primary) 30%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    border: 1px solid var(--color-border);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    background: var(--color-surface-secondary);
+  }
+
+  .btn-danger {
+    background: var(--color-danger);
+    color: white;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-danger:hover {
+    background: var(--color-danger-dark);
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+    outline: none;
+    transition: all 0.2s ease;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.875rem;
+  }
+  .input-field:focus {
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 15%, transparent);
+  }
+  .input-field::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
